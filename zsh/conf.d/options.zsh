@@ -18,6 +18,7 @@ setopt globdots
 setopt extended_glob
 setopt interactive_comments
 unsetopt prompt_sp
+unsetopt BEEP
 stty stop undef
 
 # git
