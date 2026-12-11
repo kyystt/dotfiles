@@ -6,12 +6,13 @@ opt.number = true
 opt.relativenumber = true
 opt.signcolumn = "yes"
 opt.cursorline = true -- Mostra linha em baixo do cursor
+-- opt.guicursor = ""
 
 -- Indentacao
-opt.tabstop = 4 -- Define a largura do tab
-opt.softtabstop = 4 -- Quantidade de espaços aplicados quando tab for apertado
-opt.shiftwidth = 4 -- Controla a largura de acordo com o nível de indentação
-opt.expandtab = true -- Converte tabs pra espaço
+opt.tabstop = 4       -- Define a largura do tab
+opt.softtabstop = 4   -- Quantidade de espaços aplicados quando tab for apertado
+opt.shiftwidth = 4    -- Controla a largura de acordo com o nível de indentação
+opt.expandtab = true  -- Converte tabs pra espaço
 opt.autoindent = true -- Mantém a indentação da linha anterior
 opt.smarttab = true
 opt.smartindent = true
