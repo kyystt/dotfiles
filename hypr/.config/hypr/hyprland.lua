@@ -15,10 +15,11 @@ hl.monitor({
 hl.monitor({
     output = "HDMI-A-1",
     mode = "1920x1080@60",
-    position = auto,
+    position = "1920x0",
     scale = 1,
-    mirror = "eDP-1",
 })
+
+hl.workspace_rule({ workspace = "9", monitor = "HDMI-A-1", default = true })
 
 ----------------
 -- Programs
