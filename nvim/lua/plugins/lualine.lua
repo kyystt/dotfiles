@@ -3,7 +3,7 @@ return {
 	dependencies = { "nvim-tree/nvim-web-devicons", "eldritch-theme/eldritch.nvim" },
 	opts = {
 		options = {
-			theme = "eldritch",
+			theme = "auto",
 		},
 	},
 }

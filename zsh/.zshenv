@@ -6,4 +6,13 @@ export XDG_STATE_HOME="$HOME/.local/state"
 
 # others
 export HYPRSHOT_DIR="$HOME/Pictures/Screenshots"
-export PATH=$PATH:/home/kyst/.local/share/gem/ruby/3.4.0/bin
+
+# PATH
+typeset -U path PATH
+
+path+=(
+    "$HOME/.local/share/gem/ruby/3.4.0/bin"
+    "$HOME/.local/bin"
+)
+
+export PATH

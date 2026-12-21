@@ -1,20 +1,23 @@
 local map = vim.keymap.set
 
--- Oil plugin -- 
-map('n', '-', '<cmd>Oil --float<CR>', { desc = 'Abre o oil com uma janela flutuante' })
+-- Clear search highlights
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", {
+	desc = "Clear search highlights",
+})
 
 -- Pwntools template
-local pwn = require('utils.pwn')
-map('n', '<leader>pwn', pwn.pwn_template, { desc = 'Pwntools Template' })
+map("n", "<leader>pwn", function()
+	require("utils.pwn").pwn_template()
+end, {
+	desc = "Pwntools template",
+})
 
--- Telescope
-local builtin = require('telescope.builtin')
-map('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
-map('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
-map('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
-map('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
-map('n', '<leader>th', '<cmd>Telescope colorscheme enable_preview=true<cr>', { desc = 'Select colorscheme' })
+-- Disable arrow keys
+local modes = { "n", "i", "v", "o", "t" }
+local arrows = { "<Up>", "<Down>", "<Left>", "<Right>" }
 
--- Org mode
-map('n', '<leader>oa', ':Org agenda<CR>', { desc = 'Agenda Orgmode' })
-map('n', '<leader>oc', ':OrgCapture<CR>', { desc = 'Capturar nova tarefa' })
+for _, mode in ipairs(modes) do
+	for _, key in ipairs(arrows) do
+		map(mode, key, "<Nop>", { silent = true })
+	end
+end
