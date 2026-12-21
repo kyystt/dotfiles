@@ -8,6 +8,7 @@ zstyle ':completion:*' menu select
 zstyle ':completion:*' special-dirs false
 
 # main opts
+unsetopt BEEP
 setopt append_history inc_append_history share_history
 
 setopt auto_menu menu_complete

@@ -10,6 +10,7 @@ return {
 
 		local ensure_installed = {
 			"c",
+			"llvm",
 			"lua",
 			"vim",
 			"vimdoc",
@@ -22,9 +23,10 @@ return {
 
 		treesitter.install(ensure_installed)
 
-		vim.api.nvim_create_autocmd("FileType", {
+		vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
 			pattern = {
 				"c",
+				"llvm",
 				"lua",
 				"vim",
 				"vimdoc",
@@ -36,8 +38,8 @@ return {
 				"plaintex",
 				"bib",
 			},
-			callback = function()
-				vim.treesitter.start()
+			callback = function(args)
+				pcall(vim.treesitter.start, args.buf)
 			end,
 		})
 	end,
