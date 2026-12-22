@@ -1,32 +1,45 @@
 # load modules
 zmodload zsh/complist
-autoload -U compinit && compinit
 autoload -U colors && colors
 
 # cmp opts
-zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+zstyle ':completion:*' menu no
 zstyle ':completion:*' special-dirs false
 
 # main opts
-setopt append_history inc_append_history share_history
+unsetopt BEEP
 
-setopt auto_menu menu_complete
+setopt menu_complete
 setopt autocd
-setopt auto_param_slash
+setopt correct
 setopt no_case_glob no_case_match
 setopt globdots
 setopt extended_glob
 setopt interactive_comments
+setopt magicequalsubst
+setopt nonomatch
+setopt notify
+setopt numericglobsort
+setopt promptsubst
 unsetopt prompt_sp
-unsetopt BEEP
-stty stop undef
+
+[[ -t 0 ]] && stty stop undef
 
 # git
-setopt PROMPT_SUBST
 autoload -Uz vcs_info
 
 # history opts
 HISTSIZE=1000000
 SAVEHIST=1000000
 HISTFILE="$XDG_CACHE_HOME/zsh_history"
-HISTCONTROL=ignoreboth
+
+mkdir -p "$XDG_STATE_HOME/zsh/history"
+
+setopt share_history
+setopt hist_ignore_dups
+setopt hist_ignore_space
+setopt hist_find_no_dups
+setopt hist_save_no_dups

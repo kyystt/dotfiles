@@ -1,5 +1,4 @@
-alias ls='exa -l --icons=always --group-directories-first --hyperlink=auto'
-alias ll='exa -alF --icons=always --group-directories-first --git --hyperlink=auto'
+alias ls='eza -l --icons=always --group-directories-first'
+alias ll='eza -alF --icons=always --group-directories-first --git'
 alias grep='grep --color=auto'
 alias v='nvim'
-alias rg='rg --hyperlink-format=kitty'

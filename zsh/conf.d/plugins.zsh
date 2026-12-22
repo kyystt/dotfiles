@@ -1,4 +1,21 @@
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# completions
+zinit light zsh-users/zsh-completions
+autoload -Uz compinit
+compinit
+zinit cdreplay -q
 
-# fzf setup
+# git aliases
+zinit snippet OMZP::git
+
+# fuzzy finder
 source <(fzf --zsh) # fzf history widget
+zinit light Aloxaf/fzf-tab
+
+# suggestions
+zinit light zsh-users/zsh-autosuggestions
+
+# syntax highlighting
+zinit light zsh-users/zsh-syntax-highlighting
+
+# vi mode
+zinit light jeffreytse/zsh-vi-mode
