@@ -19,3 +19,8 @@ zinit light zsh-users/zsh-syntax-highlighting
 
 # vi mode
 zinit light jeffreytse/zsh-vi-mode
+
+# zoxide
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh --cmd cd)"
+fi
