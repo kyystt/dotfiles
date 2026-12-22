@@ -19,6 +19,7 @@ return {
 			"python",
 			"latex",
 			"bibtex",
+			"zsh",
 		}
 
 		treesitter.install(ensure_installed)
@@ -37,6 +38,7 @@ return {
 				"tex",
 				"plaintex",
 				"bib",
+				"zsh",
 			},
 			callback = function(args)
 				pcall(vim.treesitter.start, args.buf)
