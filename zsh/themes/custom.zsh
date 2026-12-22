@@ -18,6 +18,6 @@ print -P "%F{4}   $(basename $SHELL) %F{8}• %F{5} $(uptime -p | cut -c 4
 autoload -Uz add-zle-hook-widget
 
 transient_prompt() {
-    PROMPT='%F{4}╰─$%f ' RPROMPT='' zle .reset-prompt
+    PROMPT='%F{4}❯%f ' RPROMPT='' zle .reset-prompt
 }
 add-zle-hook-widget line-finish transient_prompt
